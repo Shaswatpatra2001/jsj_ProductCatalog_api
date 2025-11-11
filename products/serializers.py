@@ -1,5 +1,3 @@
-# products/serializers.py
-
 from rest_framework import serializers
 from .models import Product, Category
 from merchants.serializers import MerchantCatalogSerializer
@@ -22,7 +20,6 @@ class ProductListSerializer(serializers.ModelSerializer):
             'image_url',
             'merchant',
             'category_name',
-            'is_active',
             'in_stock',
             'created_at'
         ]
@@ -41,7 +38,6 @@ class ProductDetailSerializer(serializers.ModelSerializer):
             'image_url',
             'merchant',
             'category',
-            'is_active',
             'in_stock',
             'stock_quantity',
             'created_at',
@@ -49,7 +45,6 @@ class ProductDetailSerializer(serializers.ModelSerializer):
         ]
 
 class ProductCreateSerializer(serializers.ModelSerializer):
-    # Remove merchant from required fields since we set it automatically
     class Meta:
         model = Product
         fields = [
@@ -59,10 +54,8 @@ class ProductCreateSerializer(serializers.ModelSerializer):
             'category',
             'price',
             'image_url',
-            'stock_quantity',
-            'in_stock'
+            'stock_quantity'
         ]
-        # No merchant field here - it will be set automatically
     
     def validate_price(self, value):
         if value <= 0:
